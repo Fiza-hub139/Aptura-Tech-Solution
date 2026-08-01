@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise CRM Dashboard - NextGen</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div id="app" style="display: flex; width: 100vw; height: 100vh;">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+        <span>NexusCRM</span>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Navigation</div>
+        <a class="nav-item active" data-view="dashboard"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+        <a class="nav-item" data-view="customers"><i class="fa-solid fa-users"></i> Customers</a>
+        <a class="nav-item" data-view="calendar"><i class="fa-regular fa-calendar"></i> Calendar</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="avatar">AD</div>
+        <div>
+          <div style="font-weight: 600; font-size: 0.85rem;" id="user-name-display">Alex Davis</div>
+          <div style="font-size: 0.75rem; color: #94a3b8;" id="user-role-label">System Admin</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="header">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search" placeholder="Search accounts, leads...">
+        </div>
+
+        <div class="header-controls">
+          <button class="theme-toggle-btn" id="theme-toggle-btn" title="Switch Theme">
+            <i class="fa-solid fa-sun" id="theme-icon"></i>
+          </button>
+
+          <select class="role-select" id="role-switcher">
+            <option value="ADMIN">Role: Admin</option>
+            <option value="SALES_LEAD">Role: Sales Lead</option>
+            <option value="ACCOUNT_MANAGER">Role: Account Mgr</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Dashboard -->
+        <section id="view-dashboard" class="view active">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Executive Dashboard</h1>
+              <p>Real-time enterprise metrics and pipeline forecast</p>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-top">
+                <span style="color: var(--text-muted); font-size: 0.85rem;">Monthly Recurring Revenue</span>
+                <div class="metric-icon" style="background: rgba(59,130,246,0.1); color: var(--accent-primary);"><i
+                    class="fa-solid fa-dollar-sign"></i></div>
+              </div>
+              <div class="metric-value" id="metric-mrr">$0</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-top">
+                <span style="color: var(--text-muted); font-size: 0.85rem;">Active Accounts</span>
+                <div class="metric-icon" style="background: rgba(16,185,129,0.1); color: var(--success);"><i
+                    class="fa-solid fa-building"></i></div>
+              </div>
+              <div class="metric-value" id="metric-count">0</div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 style="font-size: 1.05rem; font-weight: 600;">System Stream</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Live updates & activity</p>
+          </div>
+        </section>
+        <section id="view-customers" class="view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Accounts & Customers</h1>
+              <p>Manage enterprise leads, deal allocations, and permissions</p>
+            </div>
+            <button class="btn btn-primary" id="open-add-modal-btn" data-permission="WRITE">
+              <i class="fa-solid fa-plus"></i> New Account
+            </button>
+          </div>
+
+          <div class="card-panel">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account Name</th>
+                    <th>Company</th>
+                    <th>Contract Value</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customer-table-body">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="view-calendar" class="view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Schedule & Operations</h1>
+              <p>Upcoming strategic reviews and executive briefings</p>
+            </div>
+          </div>
+          <div class="card-panel">
+            <ul style="display: flex; flex-direction: column; gap: 12px; list-style: none;">
+              <li
+                style="padding: 16px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <strong style="display: block; font-size: 0.95rem;">Global Tech Enterprise Renewal</strong>
+                  <span style="color: var(--text-muted); font-size: 0.8rem;">With Director of Procurement</span>
+                </div>
+                <span class="status-pill active">Today, 2:00 PM</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="customer-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Customer Account</h3>
+        <button class="modal-close-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="customer-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="modal-name">Account Contact Name</label>
+            <input type="text" id="modal-name" required placeholder="e.g. Sarah Jenkins">
+          </div>
+          <div class="form-group">
+            <label for="modal-company">Company</label>
+            <input type="text" id="modal-company" required placeholder="e.g. Enterprise Corp">
+          </div>
+          <div class="form-group">
+            <label for="modal-value">Contract Value ($ USD)</label>
+            <input type="number" id="modal-value" required min="0" placeholder="e.g. 50000">
+          </div>
+          <div class="form-group">
+            <label for="modal-status">Status</label>
+            <select id="modal-status">
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Create Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/script.js"></script>
+</body>
+
+</html>
